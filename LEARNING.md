@@ -1,43 +1,22 @@
-# AI invoice processing · Guided build
+# AI invoice processing · Step by step
 
-[Project home](README.md) · [Microsoft Learn](https://learn.microsoft.com/en-us/ai-builder/prebuilt-invoice-processing)
+[Project home](README.md) · [Microsoft Learn](https://learn.microsoft.com/en-us/ai-builder/flow-invoice-processing)
 
-## 1 · Run the baseline
+Start with step 1. Use a practice environment and fictional records. Check the environment selector before saving. Use only authorised test accounts. Power Fx examples use English separators. Select a control, choose the named property beside the formula bar and paste the expression without backticks.
 
-1. Download the repository with Code → Download ZIP, extract it and open a terminal in the folder containing app.py.
-2. Run the two commands in the README. On Windows you can substitute py for python. Compare each line with the matching row in [sample.json](sample.json).
-3. Copy the sample to trial.json. Change one input and predict the outcome before running `python app.py trial.json`. The input must remain a JSON array.
-4. For the Microsoft steps, use an authorised sandbox and fictional data. Confirm access and capacity before enabling services. Keep external recipients and production connections out of the lab.
+- [ ] [1. Project overview](guide/01-project-overview.md)
+- [ ] [2. Business requirements](guide/02-business-requirements.md)
+- [ ] [3. Environment setup](guide/03-environment-setup.md)
+- [ ] [4. Database design](guide/04-database-design.md)
+- [ ] [5. Screen design](guide/05-screen-design.md)
+- [ ] [6. Power Fx formulas](guide/06-power-fx-formulas.md)
+- [ ] [7. Invoice extraction flow](guide/07-invoice-extraction-flow.md)
+- [ ] [8. Security and permissions](guide/08-security-and-permissions.md)
+- [ ] [9. Error handling](guide/09-error-handling.md)
+- [ ] [10. Testing and validation](guide/10-testing-and-validation.md)
+- [ ] [11. Deployment](guide/11-deployment.md)
+- [ ] [12. Interview questions](guide/12-interview-questions.md)
 
-## 2 · Understand the input contract
+## Evidence to keep
 
-1. Open [invoice.html](invoice.html) locally and print it to PDF. All identifiers are fictional. Compare INR 1,180.00 with 118000 paise in the JSON.
-2. The three confidence values represent vendor, invoice number and total in that order. The 0.90 threshold is illustrative. Try 0.899 and 0.90.
-3. Run the duplicate scenario. The seen array simulates previously stored vendor and invoice keys.
-
-## 3 · Extract a test invoice
-
-1. Use an environment with AI Builder capacity and a private SharePoint practice library. Create an automated cloud flow triggered when a file is created. Fetch file content by Identifier.
-2. Add the AI Builder invoice extraction action and supply file content. Upload the PDF. Inspect vendor name, invoice ID, subtotal, tax, total and confidence outputs in run history.
-3. Map Example Stationery to V01 through a controlled vendor table. Unknown vendors and missing predictions go to manual review. Never fill missing confidence with a passing score.
-
-## 4 · Normalise and validate
-
-1. Trim and uppercase invoice numbers without dropping leading zeroes. Verify currency. Convert each decimal INR amount into integer paise using fixed decimal precision and rounding to two places.
-2. Check subtotal plus tax equals total for this simple document. Invoices with discounts, shipping, credits or multiple currencies require separate rules. Retain the original document link.
-3. Inspect the issues list in [app.py](app.py). A low score and a total mismatch should record two reasons on the same document.
-
-## 5 · Persist and review
-
-1. Create a Dataverse Invoice table with VendorCode and InvoiceNumber as a composite alternate key, DocumentLink, TotalPaise, ReviewState and ExceptionReasons. Wait for the key to become active.
-2. Insert once and send duplicate conflicts to a separate review log. Distinguish connectivity failures from duplicates. Create views for exception and standard reviews.
-3. Require a human to compare the PDF with the fields and record a decision. The lab ends before posting or payment.
-
-## 6 · Evaluate the extraction
-
-1. Use the original PDF and a second fictional layout. Record the predicted and correct value for each field. Count exact matches divided by checked fields.
-2. Replay the same PDF and verify no second invoice is created. A score describes the model prediction. It cannot establish invoice legitimacy.
-
-## Portfolio check
-
-Record inputs, expected and actual output, one failure and its fix. Save a redacted screenshot and a short demonstration. Mark tenant steps untested until you run them. Disable practice automation when finished.
+For each test in step 10, record the input, expected result, actual result and a redacted screenshot or run ID. Mark missing access as untested. Demonstrate one failure and its fix before sharing. Disable unused practice flows after the demo.
