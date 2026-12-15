@@ -1,0 +1,88 @@
+[
+  {
+    "vendor": "V01",
+    "number": "INV-7",
+    "currency": "INR",
+    "subtotal": 100000,
+    "tax": 18000,
+    "total": 118000,
+    "confidence": [
+      0.98,
+      0.94,
+      0.96
+    ],
+    "seen": []
+  },
+  {
+    "vendor": "V01",
+    "number": "",
+    "currency": "INR",
+    "subtotal": 100000,
+    "tax": 18000,
+    "total": 118000,
+    "confidence": [
+      0.98,
+      0.94,
+      0.96
+    ],
+    "seen": []
+  },
+  {
+    "vendor": "V01",
+    "number": " inv-7 ",
+    "currency": "INR",
+    "subtotal": 100000,
+    "tax": 18000,
+    "total": 118000,
+    "confidence": [
+      0.98,
+      0.94,
+      0.96
+    ],
+    "seen": [
+      "V01:INV-7"
+    ]
+  },
+  {
+    "vendor": "V01",
+    "number": "INV-7",
+    "currency": "INR",
+    "subtotal": 100000,
+    "tax": 18000,
+    "total": 117999,
+    "confidence": [
+      0.98,
+      0.94,
+      0.96
+    ],
+    "seen": []
+  },
+  {
+    "vendor": "V01",
+    "number": "INV-7",
+    "currency": "INR",
+    "subtotal": 100000,
+    "tax": 18000,
+    "total": 118000,
+    "confidence": [
+      0.89,
+      0.99,
+      0.98
+    ],
+    "seen": []
+  },
+  {
+    "vendor": "V01",
+    "number": "INV-7",
+    "currency": "USD",
+    "subtotal": 100000,
+    "tax": 18000,
+    "total": 118000,
+    "confidence": [
+      0.98,
+      0.94,
+      0.96
+    ],
+    "seen": []
+  }
+]
